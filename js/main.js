@@ -261,9 +261,12 @@ function renderTopPerformers() {
         const scoreClass = item.accuracy >= 0.7 ? 'score-high' : item.accuracy >= 0.4 ? 'score-medium' : 'score-low';
 
         const isOurs = item.model === 'Abacus-CVE';
+        const noteBadge = item.note
+            ? ` <a href="#leaderboard-notes" class="caveat-badge caveat-badge-hero" title="${escapeHtml(item.note)}"><i class="fas fa-exclamation-triangle"></i> Note*</a>`
+            : '';
         const modelLabel = isOurs
-            ? `<span class="performer-model">${item.model} <span class="ours-badge"><i class="fas fa-star"></i> Ours</span></span>`
-            : `<span class="performer-model">${item.model}</span>`;
+            ? `<span class="performer-model">${escapeHtml(item.model)} <span class="ours-badge"><i class="fas fa-star"></i> Ours</span>${noteBadge}</span>`
+            : `<span class="performer-model">${escapeHtml(item.model)}${noteBadge}</span>`;
 
         return `
             <div class="performer-item ${isOurs ? 'performer-ours' : ''}">
@@ -723,14 +726,31 @@ function renderLeaderboard() {
             `;
         }
 
+        const noteBadgeHtml = item.note
+            ? `
+                <span class="tooltip-wrapper note-tooltip-wrapper">
+                    <a href="#leaderboard-notes" class="caveat-badge">
+                        <i class="fas fa-exclamation-triangle"></i> Note*
+                    </a>
+                    <div class="tooltip-content wide note-tooltip">
+                        <div class="tooltip-title">Submission Disclosure</div>
+                        <div>${escapeHtml(item.note)}</div>
+                    </div>
+                </span>
+            `
+            : '';
+
         return `
             <tr>
                 <td class="has-text-centered">
                     <span class="rank-badge ${getRankBadgeClass(rank)}">${rank}</span>
                 </td>
                 <td>
-                    <div class="model-name">${item.model}</div>
-                    <span class="type-badge type-${item.modelType}">${item.modelType === 'open' ? 'Open' : 'Closed'}</span>
+                    <div class="model-name">${escapeHtml(item.model)}</div>
+                    <div class="model-badges">
+                        <span class="type-badge type-${item.modelType}">${item.modelType === 'open' ? 'Open' : 'Closed'}</span>
+                        ${noteBadgeHtml}
+                    </div>
                 </td>
                 <td>
                     <div class="agent-name">${item.agent}</div>

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
     <!-- Navigation -->
@@ -337,7 +337,7 @@
                     <span>Fully compatible with <a href="https://github.com/terminal-bench/terminal-bench" target="_blank">Terminal Bench</a> evaluation framework</span>
                 </div>
 
-                <div class="notification is-warning is-light mt-4">
+                <div class="notification is-warning is-light mt-4" id="leaderboard-notes">
                     <p class="is-size-7">
                         <i class="fas fa-exclamation-triangle"></i>
                         <strong>Note:</strong> The official Terminal Bench statistics script has some issues.
@@ -347,6 +347,13 @@
                     <p class="is-size-7 mt-2">
                         <i class="fas fa-info-circle"></i>
                         <strong>Ranking:</strong> Entries with the same accuracy share the same rank. Ties are ordered by average Success Tokens (lower is better).
+                    </p>
+                    <p class="is-size-7 mt-2">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <strong>* PatchRSI (PatchRSI-Agent) Disclosure (<a href="https://github.com/livecvebench/submissions/pull/4" target="_blank">PR #4</a>):</strong>
+                        As disclosed by the authors, this entry (128/190, 67.4%) has two caveats:
+                        (1) <strong>Training/test overlap</strong> — <code>CVE-2025-48865</code> participated in LoRA training (excluding this task: 127/189, 67.2%);
+                        (2) <strong>Mixed-run evaluation</strong> — combines 182 original TP8 (8×H200) runs with 8 supplemental TP2 (2×H200) reruns for tasks with missing usage metadata (original uniform TP8 batch: 124/190, 65.3%).
                     </p>
                 </div>
             </div>
@@ -474,6 +481,6 @@
         </div>
     </div>
 
-    <script src="js/main.js?v=12"></script>
+    <script src="js/main.js?v=13"></script>
 </body>
 </html>

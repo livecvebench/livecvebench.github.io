@@ -1221,6 +1221,78 @@ body {
     color: #92400e;
 }
 
+/* Submission Disclosure / Caveat Badge */
+.model-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.caveat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    text-decoration: none;
+    vertical-align: middle;
+    transition: opacity 0.2s ease;
+}
+
+.caveat-badge:hover {
+    color: #7f1d1d;
+    opacity: 0.9;
+}
+
+.caveat-badge i {
+    font-size: 0.65rem;
+}
+
+.caveat-badge-hero {
+    padding: 0.1rem 0.45rem;
+    font-size: 0.65rem;
+    margin-left: 0.35rem;
+    background-color: rgba(245, 158, 11, 0.22);
+    color: #fde68a;
+    border-color: rgba(251, 191, 36, 0.55);
+}
+
+.caveat-badge-hero:hover {
+    color: #fef3c7;
+}
+
+[data-theme="dark"] .caveat-badge:not(.caveat-badge-hero) {
+    background-color: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+    border-color: rgba(248, 113, 113, 0.45);
+}
+
+.note-tooltip-wrapper .note-tooltip {
+    top: calc(100% + 8px);
+    bottom: auto;
+    left: 0;
+    transform: none;
+    width: 340px;
+    max-width: 75vw;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.note-tooltip-wrapper .note-tooltip::after {
+    top: auto;
+    bottom: 100%;
+    left: 24px;
+    transform: none;
+    border-top-color: transparent;
+    border-bottom-color: #1e293b;
+}
+
 /* Score Cell */
 .score-cell {
     font-weight: 600;

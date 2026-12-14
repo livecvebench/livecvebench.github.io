@@ -90,6 +90,10 @@ def main():
             "agentType": result['agentType'],
             "cve_results": result['cve_results']
         }
+        if result.get('note'):
+            converted['note'] = result['note']
+        if result.get('noteUrl'):
+            converted['noteUrl'] = result['noteUrl']
 
         if result.get('instruction_type') == 'user_report':
             user_report_results.append(converted)
